@@ -1,0 +1,181 @@
+/* 
+  Fichier de style principal.
+  Objectif : avoir une mise en forme simple, lisible et propre,
+  adaptée à un TP universitaire.
+*/
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+header {
+  background-color: #222;
+  color: #fff;
+  padding: 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.subtitle {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: #ddd;
+}
+
+main {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 15px 30px 15px;
+}
+
+.form-section,
+.list-section {
+  background-color: #fff;
+  border-radius: 6px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.form-section h2,
+.list-section h2 {
+  margin-top: 0;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.form-group input[type="text"],
+.form-group select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+button[type="submit"] {
+  background-color: #0066cc;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover {
+  background-color: #0050a3;
+}
+
+/* 
+  Liste des tâches : on enlève les puces par défaut et
+  on applique un style de carte simple pour chaque élément.
+*/
+
+#task-list {
+  list-style-type: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  background-color: #fafafa;
+  border: 1px solid #e0e0e0;
+}
+
+.task-title {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.task-category-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  font-weight: bold;
+  padding: 4px 8px;
+  border-radius: 12px;
+  color: #fff;
+}
+
+/* 
+  Couleurs par catégorie (exigence du sujet).
+  On utilise des classes CSS dédiées côté vue.
+*/
+
+.category-travail {
+  background-color: #e53935; /* rouge */
+}
+
+.category-maison {
+  background-color: #1e88e5; /* bleu */
+}
+
+.category-divers {
+  background-color: #43a047; /* vert */
+}
+
+/* Conteneur des boutons d'actions sur chaque tâche */
+.task-actions {
+  display: flex;
+  gap: 6px;
+  margin-left: 10px;
+}
+
+.task-action-btn {
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+}
+
+.task-action-btn.edit-btn {
+  background-color: #ffb300;
+  color: #222;
+}
+
+.task-action-btn.edit-btn:hover {
+  background-color: #ffa000;
+}
+
+.task-action-btn.delete-btn {
+  background-color: #e53935;
+  color: #fff;
+}
+
+.task-action-btn.delete-btn:hover {
+  background-color: #c62828;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  font-size: 0.8rem;
+  color: #777;
+}
+

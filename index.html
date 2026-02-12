@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>TP MVC - ToDo List</title>
+    <!--
+      Fichier principal HTML.
+      Il contient uniquement la structure de base et des éléments "crochets"
+      (points d'ancrage) que la vue va utiliser pour afficher les tâches.
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>TP Architecture Applicative - MVC (JavaScript)</h1>
+      <p class="subtitle">
+        Application de gestion de tâches (ToDo List) avec catégories, basée sur
+        un modèle MVC simple.
+      </p>
+    </header>
+
+    <main>
+      <!--
+        Section formulaire : l'utilisateur peut saisir le titre de la tâche
+        et choisir une catégorie. La vue va se brancher sur ce formulaire
+        pour récupérer les valeurs, mais la logique métier reste dans le modèle.
+      -->
+      <section class="form-section">
+        <h2>Ajouter une tâche</h2>
+        <form id="task-form">
+          <div class="form-group">
+            <label for="task-title">Titre de la tâche</label>
+            <input
+              type="text"
+              id="task-title"
+              name="task-title"
+              placeholder="Ex : Réviser le chapitre MVC"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="task-category">Catégorie</label>
+            <select id="task-category" name="task-category" required>
+              <!--
+                Les catégories sont imposées par le sujet.
+                La logique métier (AdvancedTask + renderers) se basera
+                sur ces valeurs textuelles.
+              -->
+              <option value="travail">Travail</option>
+              <option value="maison">Maison</option>
+              <option value="divers">Divers</option>
+            </select>
+          </div>
+
+          <button type="submit">Ajouter la tâche</button>
+        </form>
+      </section>
+
+      <!--
+        Section liste : la vue est responsable de transformer la liste de tâches
+        du modèle en éléments HTML, et de les injecter dans ce conteneur.
+      -->
+      <section class="list-section">
+        <h2>Liste des tâches</h2>
+        <ul id="task-list">
+          <!-- Les tâches seront ajoutées ici par la vue via JavaScript -->
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        TP d'architecture applicative (MVC) - Master 1 Informatique - Exemple
+        pédagogique en JavaScript natif.
+      </p>
+    </footer>
+
+    <!--
+      Bibliothèques externes pour l'UI :
+      - SweetAlert2 : modales modernes
+      - jQuery + Select2 : liste déroulante enrichie dans la modale
+    -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <!--
+      Important : ordre de chargement des scripts applicatifs.
+      1) model.js : définit les classes métier et le Singleton du gestionnaire de tâches.
+      2) view.js : définit la vue et les classes de rendu (abstraction + héritage).
+      3) controller.js : instancie le contrôleur qui fait le lien entre vue et modèle.
+    -->
+    <script src="model.js"></script>
+    <script src="view.js"></script>
+    <script src="controller.js"></script>
+  </body>
+</html>
+
